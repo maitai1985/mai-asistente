@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" suppressHydrationWarning>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexo Asistente — Chat Inteligente Multi-Motor</title>
+    <meta
+      name="description"
+      content="Asistente virtual personalizable con conexión a Ollama, Hermes, API externa y Gemini, comandos de voz, lectura en tiempo real, historial local y exportación multiformato."
+    />
+    <meta property="og:title" content="Nexo Asistente — Chat Inteligente Multi-Motor" />
+    <meta
+      property="og:description"
+      content="Asistente virtual personalizable con conexión a Ollama, Hermes, API externa y Gemini, comandos de voz y lectura en tiempo real."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('nexo_settings_v1');
+          var theme = 'auto';
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.themeMode) theme = parsed.themeMode;
+          }
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'auto' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F4F6FA] text-slate-900 dark:bg-[#080A0F] dark:text-slate-100 antialiased selection:bg-blue-500/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
